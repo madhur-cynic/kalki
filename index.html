@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KALKI × fastrr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0B10;--bg2:#17111A;--card:#1D1621;--card2:#251C2A;--line:#33283A;--ink:#F4ECE4;--muted:#B3A6B4;--gold:#D9B26F;--gold2:#F0D29A;--rose:#D88AA0;--plum:#5B2A4E;--green:#5CC79A;--amber:#E7B54E;--red:#E07A6A;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 600px at 85% -10%,rgba(217,178,111,.13),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(91,42,78,.35),transparent 60%);z-index:-1}
+h1,h2,h3,h4.f{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.005em;line-height:1.08}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:12px;z-index:50;margin:12px auto 0;max-width:1180px;padding:0 24px}
+.nbar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(23,17,26,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 22px}
+.logo{flex:none;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:22px;letter-spacing:.14em}
+.logo i{font-style:normal;color:var(--gold);margin:0 6px;letter-spacing:0}
+.logo span{letter-spacing:0;font-weight:600}
+nav ul{display:flex;list-style:none;gap:2px;flex-wrap:wrap}
+nav li a{display:block;padding:7px 12px;border-radius:999px;font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:500}
+nav li a:hover{background:var(--card2);color:var(--ink)}
+.eyeb{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero{padding:70px 0 40px}
+.hero h1{font-size:clamp(44px,6vw,78px);max-width:960px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.lede{font-size:18.5px;color:var(--muted);max-width:860px;margin-top:22px}
+.lede b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold2);line-height:1.05;font-weight:700}
+.stat span{font-size:13px;color:var(--muted)}
+section.band{padding:80px 0 8px}
+.sec{max-width:840px;margin-bottom:30px}
+.sec h2{font-size:clamp(34px,4.2vw,54px)}
+.sec h2 em{font-style:italic;color:var(--gold2)}
+.sec p{color:var(--muted);font-size:17px;margin-top:12px}
+/* gaps */
+.gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.gap .n{font-family:"Cormorant Garamond",serif;font-size:36px;color:var(--gold);line-height:1}
+.gap h3{font-size:23px;margin:10px 0 8px}
+.gap p{font-size:14.5px;color:var(--muted)}
+.gap .fx{margin-top:12px;font-size:13px;color:var(--gold2);font-weight:600}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.tab{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.tab:hover{border-color:#54445C}
+.tab.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,178,111,.12)}
+.av{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;color:#fff;flex:none}
+.tab b{display:block;font-size:15px}
+.tab small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
+.persona{display:none}.persona.on{display:block}
+.phead{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:28px 30px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-bottom:14px}
+.phead h3{font-size:44px}
+.phead .tag{font-size:22px;color:var(--ink);margin-top:6px;font-family:"Cormorant Garamond",serif;font-style:italic;opacity:.9}
+.phead .role{font-size:13.5px;color:var(--muted);margin-top:12px}
+.phead .quote{margin-top:16px;border-left:2px solid var(--gold);padding-left:14px;font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--gold2)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;align-content:start}
+.facts h5{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.facts p{font-size:14px}
+.frames{display:grid;gap:14px}
+.frame{display:grid;grid-template-columns:100px 1fr 340px;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.when{border-radius:16px;padding:14px 12px;color:#fff}
+.when b{display:block;font-family:"Cormorant Garamond",serif;font-size:36px;line-height:1}
+.when span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;margin-top:8px;text-transform:uppercase;opacity:.95}
+.when small{display:block;font-size:12px;opacity:.8;margin-top:4px}
+.frame h4{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.15;font-weight:600}
+.scene{color:#D7CCD6;font-size:15px;margin-top:8px}
+.q{margin-top:12px;background:var(--card2);border-radius:12px;padding:10px 14px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--gold2)}
+.prods{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.prods span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.prods span:first-child{background:var(--gold);color:#1A1208;border-color:var(--gold)}
+.why{margin-top:12px;display:grid;gap:6px}
+.why p{font-size:13.5px;color:var(--muted);padding-left:12px;border-left:2px solid var(--line)}
+.why p b{color:var(--ink)}
+/* mocks */
+.mock{background:#120D14;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.dev{background:#FBF7F2;color:#1E1620;border-radius:14px;padding:14px;font-size:13px}
+.dev h5{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A7A88;margin-bottom:10px;display:flex;justify-content:space-between}
+.kv{display:grid;grid-template-columns:78px 1fr;gap:6px 10px;font-size:12.5px}
+.kv dt{color:#8A7A88;font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.kv dd{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.tags span{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F1E4EC;color:#6A2D57}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:1px solid #E7DDE3;border-radius:10px;margin-top:6px}
+.opt b{font-size:13px}
+.opt small{display:block;color:#7D6F7B;font-size:11.5px}
+.opt.sel{border-color:#1E1620;box-shadow:inset 0 0 0 1px #1E1620}
+.opt.off{opacity:.45}
+.chip{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.chip.g{background:#E3F4EC;color:#1F8A5B}.chip.a{background:#FBF0D8;color:#A27312}.chip.r{background:#FBE5E1;color:#B74131}.chip.n{background:#EFEAEE;color:#7D6F7B}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+.chat .row{display:flex;margin-top:6px}
+.chat .row.o{justify-content:flex-end}
+.chat .b{max-width:85%;padding:8px 11px;border-radius:12px;font-size:12.5px}
+.chat .o .b{background:#2A1E2E;color:#F4ECE4;border-bottom-right-radius:4px}
+.chat .i .b{background:#F3E9DD;border-bottom-left-radius:4px}
+.chat .i .b em{display:block;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;color:#A27312;margin-bottom:2px}
+.wa{background:#E9F6EE;color:#1E1620;border-radius:14px;padding:12px}
+.wa .hd{font-size:12px;font-weight:700;color:#0E6E45;display:flex;justify-content:space-between;margin-bottom:8px}
+.wa .msg{background:#fff;border-radius:12px;padding:10px 12px;font-size:12.8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.wa .btns{display:grid;gap:4px;margin-top:6px}
+.wa .btns span{background:#fff;border-radius:10px;padding:7px;text-align:center;color:#1A73E8;font-weight:600;font-size:12.5px}
+.seq .st{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #EFE7EC;font-size:12px}
+.seq .st:first-of-type{border-top:0}
+.seq .st b{font-size:11.5px;color:#8A7A88}
+.seq .st small{display:block;color:#7D6F7B;font-size:11px}
+.reel{border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#6A2D57,#2A1430 60%,#120A14);color:#fff;padding:14px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.reel .h{font-size:11.5px;font-weight:600;opacity:.85}
+.reel .t{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.05}
+.reel .cta{background:#fff;color:#1E1620;border-radius:8px;padding:7px;text-align:center;font-weight:700;font-size:12px}
+.big{background:linear-gradient(135deg,var(--plum),#2A1430);border:1px solid #6A3A60;border-radius:14px;padding:14px 16px}
+.big b{font-family:"Cormorant Garamond",serif;font-size:30px;display:block;line-height:1.05;color:var(--gold2)}
+.big span{font-size:12.5px;color:#D7CCD6}
+/* signals */
+.tagwall{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tg h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.tg p{display:flex;flex-wrap:wrap;gap:6px}
+.tg p span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* lanes */
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lane{border-radius:var(--r);padding:22px;background:var(--card);border:1px solid var(--line);border-top:4px solid}
+.lane h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.lane h3{font-size:26px;margin:6px 0 8px}
+.lane p{font-size:14.5px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.pill.x{text-decoration:line-through;opacity:.5}
+.rules{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rule{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rule h4{font-size:15px;margin-bottom:4px;color:var(--gold2)}
+.rule p{font-size:13.5px;color:var(--muted)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cm .w{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.cm h4{font-family:"Cormorant Garamond",serif;font-size:22px;margin:4px 0 6px;font-weight:600}
+.cm p{font-size:13px;color:var(--muted)}
+.cm .ch{margin-top:10px;font-size:11.5px;color:var(--gold2);font-weight:600}
+/* table */
+.tblw{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--card2);padding:13px 15px;border-bottom:1px solid var(--line)}
+td{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top;color:#D7CCD6}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pf b{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold2);display:block;line-height:1.05;font-weight:700}
+.pf h4{font-size:14px;margin-top:6px}
+.pf p{font-size:13px;color:var(--muted);margin-top:4px}
+.cta{background:linear-gradient(135deg,#3A1A33,#1D1621);border:1px solid #5A3550;border-radius:30px;padding:40px;margin-top:8px}
+.cta h2{font-size:clamp(34px,4vw,52px)}
+.cta h2 em{font-style:italic;color:var(--gold2)}
+.cta p.l{color:#D7CCD6;font-size:17px;margin-top:12px;max-width:760px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.steps div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.steps span{font-family:"Cormorant Garamond",serif;font-size:32px;color:var(--gold)}
+.steps h3{font-size:23px;margin:2px 0 6px}
+.steps p{font-size:14px;color:#D7CCD6}
+footer{padding:40px 0 60px;color:var(--muted);font-size:12.5px}
+footer p+p{margin-top:8px}
+@media(max-width:980px){
+ nav ul{display:none}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .gaps,.tabs,.phead,.tagwall,.lanes,.rules,.cal,.proof,.steps{grid-template-columns:1fr}
+ .frame{grid-template-columns:1fr}
+ .when{display:flex;gap:12px;align-items:baseline}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="nbar"><div class="logo">KALKI<i>×</i><span>fastrr</span></div>
+<ul>
+<li><a href="#gaps">The gaps</a></li>
+<li><a href="#shoppers">Three shoppers</a></li>
+<li><a href="#signals">Signals</a></li>
+<li><a href="#cod">Big-cart COD</a></li>
+<li><a href="#season">Wedding season</a></li>
+<li><a href="#suite">The suite</a></li>
+<li><a href="#demo">Next step</a></li>
+</ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="eyeb">A proposal for KALKI Fashion · December 2026</span>
+<h1>A wedding outfit is chosen over <em>weeks</em>. Make every one of them count.</h1>
+<p class="lede">KALKI shoppers browse for weeks, compare looks late at night, ask about fit and customisation, often visit a store or book a video call, and pay for some of India’s biggest carts. Most of that journey is invisible online today. fastrr recognises those shoppers, understands them, follows up at the right time, answers them at any hour, and makes big-ticket checkout safe. Three shoppers show how: <b>Ishita, a bride in Delhi</b>; <b>Rhea, in London, buying for a family wedding in Jaipur</b>; and <b>Simran, a sangeet guest in Pune</b>.</p>
+<div class="stats">
+ <div class="stat"><b>45–55%</b><span>of anonymous visitors identified</span></div>
+ <div class="stat"><b>26+</b><span>buyer tags per shopper</span></div>
+ <div class="stat"><b>220M+</b><span>addresses and 1B+ data points</span></div>
+ <div class="stat"><b>Up to 30%</b><span>better conversion and lower RTO</span></div>
+ <div class="stat"><b>96%+</b><span>delivery-date accuracy</span></div>
+</div>
+</div></header>
+
+<section class="band" id="gaps"><div class="wrap">
+<div class="sec"><span class="eyeb">Where the journey leaks</span><h2>Four gaps in a <em>long, high-value</em> journey.</h2></div>
+<div class="gaps">
+ <div class="gap"><div class="n">01</div><h3>Weeks of anonymous browsing</h3><p>Brides and families come back again and again without logging in, so the site can’t tell a serious buyer from a casual one.</p><div class="fx">→ Identify + Signals</div></div>
+ <div class="gap"><div class="n">02</div><h3>One-size follow-ups</h3><p>A bride six months out and a guest shopping this week need very different messages and timing.</p><div class="fx">→ Engage journeys</div></div>
+ <div class="gap"><div class="n">03</div><h3>Questions at midnight</h3><p>Fit, customisation and delivery questions come up late, when consultants aren’t online.</p><div class="fx">→ Assist, with hand-off to video call</div></div>
+ <div class="gap"><div class="n">04</div><h3>Big carts, big RTO risk</h3><p>Full COD on a high-value outfit is risky; prepaid-only loses buyers who want to see it first.</p><div class="fx">→ Checkout + RTO rules</div></div>
+</div>
+</div></section>
+
+<section class="band" id="shoppers"><div class="wrap">
+<div class="sec"><span class="eyeb">Storyboard</span><h2>Three shoppers, <em>one wedding season.</em></h2><p>Pick a shopper to follow their journey from first visit to delivery and beyond.</p></div>
+<div class="tabs">
+ <button class="tab on" data-k="ishita" onclick="show('ishita')"><span class="av" style="background:#8E2F5E">I</span><span><b>Ishita, 27 · Delhi</b><small>Bride · wedding in February · weeks of research</small></span></button>
+ <button class="tab" data-k="rhea" onclick="show('rhea')"><span class="av" style="background:#3E5C8A">R</span><span><b>Rhea, 34 · London</b><small>Cousin’s wedding in Jaipur · ships to India</small></span></button>
+ <button class="tab" data-k="simran" onclick="show('simran')"><span class="av" style="background:#B07A2E">S</span><span><b>Simran, 29 · Pune</b><small>Sangeet guest · this week · COD shopper</small></span></button>
+</div>
+
+<!-- ISHITA -->
+<div class="persona on" id="p-ishita">
+ <div class="phead"><div><h3>Ishita, 27.</h3><p class="tag">Engaged in October. Has saved forty lehengas and decided on none.</p><p class="role">Product designer · South Delhi · wedding in February · shopping with her mother and sister</p><p class="quote">“I’ll know it when I see it. I just haven’t seen it yet.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>Bridal researcher · premium · late-night</p></div><div><h5>Looking at</h5><p>Bridal lehengas, then mehendi and sangeet looks</p></div><div><h5>Decides with</h5><p>Mother and sister</p></div><div><h5>Nearest store</h5><p>KALKI Chhattarpur, Delhi</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#8E2F5E"><b>01</b><span>Week 1 · 23:30</span><small>Browsing</small></div>
+   <div><h4>The bride who never logs in, recognised.</h4><p class="scene">Ishita has opened bridal lehengas on kalkifashion.com eleven times in two weeks, never logged in, never added to cart. Identify recognises her, and Signals tags her as a bridal researcher with a premium budget, active late at night, in Delhi.</p>
+   <div class="q">“Just looking. For now.”</div>
+   <div class="prods"><span>fastrr Identify</span><span>fastrr Signals</span></div>
+   <div class="why"><p><b>45–55% of anonymous visitors identified.</b> Weeks of research become a reachable shopper.</p><p><b>26+ buyer tags.</b> Budget, timing, location and intent, from behaviour across the network.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Session · no login <span>Identified</span></h5><dl class="kv"><dt>visits</dt><dd>11 in 14 days</dd><dt>pages</dt><dd>Bridal lehengas · red, pastel</dd><dt>saved</dt><dd>40 styles</dd><dt>active</dt><dd>22:30–01:00</dd><dt>match</dt><dd>Ishita · Delhi 110074</dd></dl><div class="tags"><span>Bridal researcher</span><span>Premium</span><span>Late-night</span><span>Near Chhattarpur store</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#8E2F5E"><b>02</b><span>Weeks 2–6</span><small>Nurture</small></div>
+   <div><h4>A bridal journey, not a sale blast.</h4><p class="scene">Engage starts a slow bridal journey timed to her late-night hours: the new KALKI Weddings collection, styles close to the ones she saved, a back-in-stock alert, then an invitation to try them in store with her family.</p>
+   <div class="q">“They actually sent ones I’d like.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Bridal journey</span><span>Meta retargeting</span></div>
+   <div class="why"><p><b>Paced for a long decision.</b> Days apart, content-led, and it stops as soon as she buys or books.</p></div></div>
+   <div class="mock"><div class="dev seq"><h5>Bridal journey · Ishita <span>Engage</span></h5>
+    <div class="st"><b>Wk 2</b><div>WhatsApp<small>New KALKI Weddings edit</small></div><span class="chip g">Read</span></div>
+    <div class="st"><b>Wk 3</b><div>Email<small>Styles like the ones you saved</small></div><span class="chip g">Clicked</span></div>
+    <div class="st"><b>Wk 4</b><div>WhatsApp<small>Your saved lehenga is back</small></div><span class="chip g">Viewed</span></div>
+    <div class="st"><b>Wk 5</b><div>Meta<small>Engage audience · bridal</small></div><span class="chip n">Running</span></div>
+    <div class="st"><b>Wk 6</b><div>WhatsApp<small>Try them in store with family?</small></div><span class="chip a">Booked</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#8E2F5E"><b>03</b><span>Week 6 · 00:20</span><small>Questions</small></div>
+   <div><h4>The midnight questions, answered, then handed to a person.</h4><p class="scene">She asks whether a lehenga can be customised and how long it takes. Assist answers from KALKI’s own information and offers a video call with a KALKI fashion consultant, or a store appointment with her mother.</p>
+   <div class="q">“Video call tomorrow, store on Saturday.”</div>
+   <div class="prods"><span>fastrr Assist</span><span>Consultant hand-off</span></div>
+   <div class="why"><p><b>24/7 answers from KALKI’s content.</b> Fit and customisation details go to KALKI’s consultants, with her browsing history shared only with her consent.</p></div></div>
+   <div class="mock"><div class="dev chat"><h5>KALKI · Assist <span>online</span></h5>
+    <div class="row o"><div class="b">Can this lehenga be customised? Wedding is mid-Feb.</div></div>
+    <div class="row i"><div class="b"><em>ASSIST</em>Our consultants can talk you through customisation and timelines for this style. Would you like a video call, or a visit to KALKI Chhattarpur?</div></div>
+    <div class="row o"><div class="b">video call tomorrow, then store on Saturday with mum</div></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#8E2F5E"><b>04</b><span>Week 7</span><small>After the store</small></div>
+   <div><h4>Store visit to online, without losing the thread.</h4><p class="scene">She picks her bridal lehenga at the store. Back home, Engage follows up on the looks she tried but didn’t buy, for mehendi and sangeet, and for her sister.</p>
+   <div class="q">“The sangeet one! I forgot to take it.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Store-to-web follow-up</span></div>
+   <div class="why"><p><b>One profile across store and site.</b> The rest of the wedding wardrobe sells online.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>KALKI Fashion</span><span>✓ Verified</span></div><div class="msg">Hi Ishita, congratulations on choosing your bridal look ✨ The sangeet and mehendi styles you tried on Saturday are saved for you, with your sister’s pick too.</div><div class="btns"><span>View my looks</span><span>Book another visit</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#8E2F5E"><b>05</b><span>Week 8</span><small>Checkout</small></div>
+   <div><h4>A big trousseau cart, checked out in a minute.</h4><p class="scene">She buys the sangeet and mehendi looks online. Her address fills itself, she pays in full, and she gets a delivery date well before the wedding.</p>
+   <div class="q">“Done, and here before the mehendi.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>Delivery-date promise</span></div>
+   <div class="why"><p><b>98% address pre-fill and 96%+ delivery-date accuracy.</b> Confidence when a date really matters.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Payment <span>Low risk</span></h5><div class="tot"><span>Total</span><span>₹[trousseau cart]</span></div>
+    <div class="opt sel"><div><b>Card · Quick Pay</b><small>Saved card</small></div><span class="chip g">Chosen</span></div>
+    <div class="opt"><div><b>UPI</b><small>One tap</small></div></div>
+    <div class="opt"><div><b>Partial COD</b><small>Part now, rest on delivery</small></div></div>
+    <div class="tot" style="margin-top:10px;font-size:12px;font-weight:600"><span>Delivery by</span><span>12 Jan · before the mehendi</span></div></div></div></div>
+ </div>
+</div>
+
+<!-- RHEA -->
+<div class="persona" id="p-rhea">
+ <div class="phead"><div><h3>Rhea, 34.</h3><p class="tag">Flying in for her cousin’s wedding. Wants the outfits waiting at her parents’ house.</p><p class="role">Consultant · London · wedding in Jaipur in late January · buying for herself and her mother</p><p class="quote">“If it isn’t there when I land, I have nothing to wear.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>International visitor · buys for family in India</p></div><div><h5>Looking at</h5><p>Sarees, Indo-western, a gown for the reception</p></div><div><h5>Deadline</h5><p>Lands in Jaipur on 20 January</p></div><div><h5>Pays</h5><p>Card, from London</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#3E5C8A"><b>01</b><span>Sun 19:00 GMT</span><small>Instagram</small></div>
+   <div><h4>An ad for families abroad, shipped at home.</h4><p class="scene">Rhea sees a KALKI ad about wedding looks delivered to family in India. It reaches her because she regularly sends orders to her parents’ address in Jaipur.</p>
+   <div class="q">“Deliver to Mum’s? That solves the luggage problem.”</div>
+   <div class="prods"><span>fastrr Ads</span><span>Audience plug-in</span></div>
+   <div class="why"><p><b>“Buys for family in India” audience.</b> Plugged into Meta and Google, optimised on delivered orders.</p></div></div>
+   <div class="mock"><div class="reel"><div class="h">kalkifashion · Sponsored</div><div class="t">Landing for the wedding? Your look will be waiting.</div><div class="cta">Shop wedding edits</div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#3E5C8A"><b>02</b><span>Sun 19:20 GMT</span><small>Browsing</small></div>
+   <div><h4>Recognised as a family buyer, not a stranger.</h4><p class="scene">On the site, Identify matches her to her parents’ Jaipur address from past orders across the network. Signals tags her as buying for family in India with a hard deadline.</p>
+   <div class="q">“It already knows Mum’s address?”</div>
+   <div class="prods"><span>fastrr Identify</span><span>fastrr Signals</span></div>
+   <div class="why"><p><b>220M+ addresses.</b> The Jaipur address is ready, so checkout is quicker for her.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Session <span>Identified</span></h5><dl class="kv"><dt>browsing</dt><dd>From UK</dd><dt>ships to</dt><dd>Jaipur 302021 · parents</dd><dt>pages</dt><dd>Sarees · reception gowns</dd><dt>deadline</dt><dd>Wedding week · late Jan</dd></dl><div class="tags"><span>Buys for family</span><span>International visitor</span><span>Deadline buyer</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#3E5C8A"><b>03</b><span>Sun 19:35 GMT</span><small>Questions</small></div>
+   <div><h4>“Will it arrive before I land?”</h4><p class="scene">She asks about sizing for her mother and whether delivery will reach Jaipur in time. Assist shares the size guide and the delivery date for that pin code, and offers a video call to check fit.</p>
+   <div class="q">“Video call with Mum on, then.”</div>
+   <div class="prods"><span>fastrr Assist</span><span>Delivery-date promise</span></div>
+   <div class="why"><p><b>96%+ delivery-date accuracy.</b> A real date for that pin code, not “5–7 days”.</p></div></div>
+   <div class="mock"><div class="dev chat"><h5>KALKI · Assist <span>online</span></h5>
+    <div class="row o"><div class="b">If I order today, will it reach Jaipur before 20 Jan?</div></div>
+    <div class="row i"><div class="b"><em>ASSIST</em>Yes, for 302021 this saree is estimated to arrive by Thu, 8 Jan. For your mother’s size, a KALKI consultant can help on a video call.</div></div>
+    <div class="row o"><div class="b">book the call</div></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#3E5C8A"><b>04</b><span>Mon</span><small>Checkout</small></div>
+   <div><h4>She pays from London; it’s delivered in Jaipur.</h4><p class="scene">Rhea pays from London with her card. Her mother receives the delivery updates on WhatsApp in Jaipur, and Rhea gets them too.</p>
+   <div class="q">“Mum got it. Both outfits.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>Delivery updates</span></div>
+   <div class="why"><p><b>Buyer and receiver both kept informed.</b> No one chasing the parcel across time zones.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>KALKI Fashion</span><span>✓ Verified</span></div><div class="msg">Hi Rhea, your order for Mrs. Mehta in Jaipur has been delivered today 🎉 We hope the wedding is beautiful.</div><div class="btns"><span>View order</span><span>Shop the reception edit</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#3E5C8A"><b>05</b><span>Next season</span><small>Return</small></div>
+   <div><h4>The next family wedding starts with KALKI.</h4><p class="scene">Months later, Engage reaches Rhea before Diwali with family edits and the same easy delivery to Jaipur.</p>
+   <div class="q">“Doing Diwali the same way.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Occasion journeys</span></div>
+   <div class="why"><p><b>Occasion calendar.</b> Diwali, wedding season and Eid, timed to her.</p></div></div>
+   <div class="mock"><div class="big"><b>1 wedding</b><span>becomes a yearly family-occasion customer</span></div></div></div>
+ </div>
+</div>
+
+<!-- SIMRAN -->
+<div class="persona" id="p-simran">
+ <div class="phead"><div><h3>Simran, 29.</h3><p class="tag">Sangeet on Saturday. Has a cart open and a habit of paying cash.</p><p class="role">Analyst · Pune · friend’s wedding this weekend · first order with KALKI</p><p class="quote">“I don’t prepay for clothes I haven’t touched.”</p></div>
+ <div class="facts"><div><h5>Signals</h5><p>Occasion buyer · COD preferred · urgent</p></div><div><h5>Cart</h5><p>One sangeet look</p></div><div><h5>Network history</h5><p>Some COD refusals</p></div><div><h5>Deadline</h5><p>Needs it by Friday</p></div></div></div>
+ <div class="frames">
+  <div class="frame"><div class="when" style="background:#B07A2E"><b>01</b><span>Mon 22:15</span><small>Cart left</small></div>
+   <div><h4>Cart left behind, recovered with the right message.</h4><p class="scene">Simran leaves a sangeet look in her cart. Signals knows she’s urgent and prefers COD, so the recovery message leads with the delivery date and payment options, not a discount.</p>
+   <div class="q">“By Friday? Okay, let me check.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Cart recovery</span></div>
+   <div class="why"><p><b>Recovery by segment.</b> Urgent shoppers hear about delivery dates; price-led shoppers hear about offers.</p></div></div>
+   <div class="mock"><div class="wa"><div class="hd"><span>KALKI Fashion</span><span>✓ Verified</span></div><div class="msg">Hi Simran, your sangeet look is still in your cart. Order tonight and it reaches Pune by Thursday 💃</div><div class="btns"><span>Complete my order</span><span>Ask a question</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#B07A2E"><b>02</b><span>Mon 22:30</span><small>Risk check</small></div>
+   <div><h4>A big COD cart, checked before it ships.</h4><p class="scene">At checkout, fastrr checks her history across the network: a few COD refusals, high cart value, first KALKI order. She’s scored medium risk, so full COD is not shown.</p>
+   <div class="q">“COD hai na?”</div>
+   <div class="prods"><span>RTO risk score</span><span>KALKI rules</span></div>
+   <div class="why"><p><b>220M+ addresses, 1B+ data points.</b> Risk is scored before the payment screen loads.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Risk check <span>402 ms</span></h5><dl class="kv"><dt>network</dt><dd>9 COD · 2 refused</dd><dt>cart</dt><dd>Above COD cap</dd><dt>first order</dt><dd>Yes</dd><dt>address</dt><dd>Complete</dd></dl><div class="tags"><span>Occasion buyer</span><span>COD preferred</span><span>Medium risk</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#B07A2E"><b>03</b><span>Mon 22:31</span><small>Payment</small></div>
+   <div><h4>No full COD, but still a way to buy.</h4><p class="scene">She sees UPI with an offer, Partial COD and Pay After Delivery. She picks Partial COD: a small amount now, the rest when it arrives.</p>
+   <div class="q">“Small advance now, rest when I see it. Fair.”</div>
+   <div class="prods"><span>fastrr Checkout</span><span>Partial COD</span><span>Pay After Delivery</span></div>
+   <div class="why"><p><b>Abandonment 28%→19% with Pay After Delivery.</b> Commitment upfront, without losing the sale.</p></div></div>
+   <div class="mock"><div class="dev"><h5>Payment <span>Medium risk</span></h5><div class="tot"><span>Total</span><span>₹[sangeet look]</span></div>
+    <div class="opt"><div><b>UPI · prepaid offer</b><small>Pay in full now</small></div></div>
+    <div class="opt sel"><div><b>Partial COD</b><small>Part now · rest on delivery</small></div><span class="chip a">Chosen</span></div>
+    <div class="opt"><div><b>Pay After Delivery</b><small>Commit now, pay once delivered</small></div></div>
+    <div class="opt off"><div><b>Cash on Delivery</b><small>Not available for this order</small></div><span class="chip n">Hidden</span></div></div></div></div>
+
+  <div class="frame"><div class="when" style="background:#B07A2E"><b>04</b><span>Thu</span><small>Delivered</small></div>
+   <div><h4>Delivered before the sangeet, then the next look.</h4><p class="scene">Delivered Thursday. After the wedding, Engage invites her to the next season’s festive edit, and now that she has a clean KALKI record, she may see full COD next time.</p>
+   <div class="q">“Everyone asked where it was from.”</div>
+   <div class="prods"><span>fastrr Engage</span><span>Post-purchase journey</span></div>
+   <div class="why"><p><b>Up to 30% lower RTO.</b> Risky COD becomes a delivered order and a repeat customer.</p></div></div>
+   <div class="mock"><div class="big"><b>Delivered</b><span>a sale prepaid-only might have lost, without full-COD risk</span></div></div></div>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="signals"><div class="wrap">
+<div class="sec"><span class="eyeb">fastrr Signals</span><h2>Know who’s shopping <em>before they say so.</em></h2><p>26+ buyer tags on every identified visitor, built from behaviour across the network. Examples for KALKI:</p></div>
+<div class="tagwall">
+ <div class="tg"><h4>Occasion · decides the story</h4><p><span>Bridal researcher</span><span>Wedding guest</span><span>Festive buyer</span><span>Reception / cocktail</span></p></div>
+ <div class="tg"><h4>Timing · decides the pace</h4><p><span>Months out</span><span>This month</span><span>This week</span><span>Late-night browser</span></p></div>
+ <div class="tg"><h4>Value · decides the offer</h4><p><span>Premium</span><span>Mid-ticket</span><span>Offer-led</span><span>Full-price buyer</span></p></div>
+ <div class="tg"><h4>Who for · decides the voice</h4><p><span>Self</span><span>Buys for family</span><span>Gifting</span><span>Shops with family</span></p></div>
+ <div class="tg"><h4>Where · decides the channel</h4><p><span>Near a KALKI store</span><span>Video-call candidate</span><span>International visitor</span></p></div>
+ <div class="tg"><h4>Payment · decides checkout</h4><p><span>Prepaid</span><span>COD preferred</span><span>High RTO risk</span><span>EMI-friendly</span></p></div>
+</div>
+<p class="note">Tag names are illustrative; live tags come from fastrr’s buyer-tag library and KALKI’s own data.</p>
+</div></section>
+
+<section class="band" id="cod"><div class="wrap">
+<div class="sec"><span class="eyeb">Checkout + RTO</span><h2>Big carts, <em>safe payment options.</em></h2><p>Each shopper sees payment options based on their risk score and KALKI’s rules. Rules run first, so a blocked pin code or a cart over the COD cap never gets full COD.</p></div>
+<div class="lanes">
+ <div class="lane" style="border-top-color:var(--green)"><h4 style="color:var(--green)">Low risk</h4><h3>Full choice</h3><p>Repeat customers and shoppers with clean delivery records.</p><div class="pills"><span class="pill">Prepaid + offer</span><span class="pill">COD</span><span class="pill">Partial COD</span><span class="pill">Pay After Delivery</span></div></div>
+ <div class="lane" style="border-top-color:var(--amber)"><h4 style="color:var(--amber)">Medium risk / new</h4><h3>Commit first</h3><p>First-time or thin-history shoppers, or carts over the COD cap.</p><div class="pills"><span class="pill">Prepaid + offer</span><span class="pill">Partial COD</span><span class="pill">Pay After Delivery</span><span class="pill x">COD</span></div></div>
+ <div class="lane" style="border-top-color:var(--red)"><h4 style="color:var(--red)">High risk</h4><h3>No cash at the door</h3><p>Refusal patterns or bad addresses across the network.</p><div class="pills"><span class="pill">Prepaid + offer</span><span class="pill">Partial COD</span><span class="pill x">COD</span></div></div>
+</div>
+<div class="rules">
+ <div class="rule"><h4>COD cart cap</h4><p>Full COD only up to a set value; Partial COD above it.</p></div>
+ <div class="rule"><h4>Pin code blocks</h4><p>Shiprocket’s high-RTO pin codes blocked for COD to start.</p></div>
+ <div class="rule"><h4>Product blocks</h4><p>COD off for customised or made-to-order pieces.</p></div>
+ <div class="rule"><h4>Confirm before dispatch</h4><p>WhatsApp order and address confirmation on non-prepaid orders.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="season"><div class="wrap">
+<div class="sec"><span class="eyeb">fastrr Engage</span><h2>Journeys built around <em>the wedding date.</em></h2><p>Every journey is timed against the shopper’s occasion, and stops the moment they buy or book.</p></div>
+<div class="cal">
+ <div class="cm"><span class="w">Months out</span><h4>Inspire</h4><p>New collections, saved-style reminders, lookbooks for the whole family.</p><div class="ch">WhatsApp · email · Meta</div></div>
+ <div class="cm"><span class="w">6–8 weeks out</span><h4>Consult</h4><p>Video call or store visit invitations, with fit and customisation questions answered by Assist.</p><div class="ch">WhatsApp · Assist</div></div>
+ <div class="cm"><span class="w">4–6 weeks out</span><h4>Decide</h4><p>Back-in-stock alerts, cart and browse recovery, follow-ups after store visits.</p><div class="ch">WhatsApp · email</div></div>
+ <div class="cm"><span class="w">Final weeks</span><h4>Deliver</h4><p>Delivery-date-led messages, payment options, order and address confirmation.</p><div class="ch">WhatsApp · SMS</div></div>
+ <div class="cm"><span class="w">After</span><h4>Return</h4><p>Festive and next-wedding journeys, family edits, review requests.</p><div class="ch">WhatsApp · email · Meta</div></div>
+</div>
+</div></section>
+
+<section class="band" id="suite"><div class="wrap">
+<div class="sec"><span class="eyeb">The fastrr suite</span><h2>Everything in the stories, <em>in one table.</em></h2></div>
+<div class="tblw"><table><thead><tr><th>Product</th><th>What it does for KALKI</th><th>In the story</th></tr></thead><tbody>
+<tr><td>fastrr Identify</td><td>Recognises 45–55% of anonymous visitors, across 220M+ addresses and 1B+ data points</td><td>Ishita’s weeks of browsing · Rhea’s Jaipur address</td></tr>
+<tr><td>fastrr Signals</td><td>26+ buyer tags: occasion, timing, value, who-for, location, payment preference</td><td>All three shoppers</td></tr>
+<tr><td>fastrr Engage</td><td>Bridal and occasion journeys, cart and browse recovery, store-to-web follow-ups, Meta retargeting</td><td>Ishita’s bridal journey · Simran’s cart · Rhea’s Diwali</td></tr>
+<tr><td>fastrr Assist</td><td>24/7 answers from KALKI’s own content, with hand-off to consultants for video calls and store visits</td><td>Ishita’s customisation question · Rhea’s delivery question</td></tr>
+<tr><td>fastrr Ads</td><td>Audiences like “buys for family in India” and “bridal researcher”, optimised on delivered orders</td><td>Rhea’s Instagram ad</td></tr>
+<tr><td>fastrr Checkout</td><td>98% address pre-fill, Quick Pay, Partial COD, Pay After Delivery, 96%+ delivery-date accuracy</td><td>All three checkouts</td></tr>
+<tr><td>RTO rules</td><td>Risk scoring, COD caps, pin code and product blocks, confirmation before dispatch</td><td>Simran’s checkout</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="sec"><span class="eyeb">Already live</span><h2>Brands seeing it <em>work.</em></h2></div>
+<div class="proof">
+ <div class="pf"><b>+17%</b><h4>Rare Rabbit</h4><p>Higher checkout conversion</p></div>
+ <div class="pf"><b>24→14%</b><h4>A fashion brand</h4><p>Lower RTO</p></div>
+ <div class="pf"><b>80→92%</b><h4>Fixderma</h4><p>Higher prepaid share</p></div>
+ <div class="pf"><b>+135%</b><h4>Blue Nectar</h4><p>More orders</p></div>
+ <div class="pf"><b>1,000+</b><h4>The Hatke</h4><p>Carts recovered at 8.1% conversion</p></div>
+</div>
+<p class="note">Engage drives 10–12% of revenue at one live brand; PDP-to-cart lift of 12–22% with fastrr on product pages.</p>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+<div class="cta"><span class="eyeb">Next step</span><h2>See it on <em>KALKI’s own</em> shoppers.</h2><p class="l">A 30-minute walkthrough on kalkifashion.com: how many of your visitors we’d identify, what tags they’d carry, and which journeys we’d switch on first for this wedding season.</p>
+<div class="steps">
+ <div><span>01</span><h3>Demo</h3><p>Identify, Signals, Engage, Assist and Checkout, shown on KALKI’s store and collections.</p></div>
+ <div><span>02</span><h3>Free audit</h3><p>Share recent traffic and order data; we estimate identified visitors, cart recovery and COD risk by segment.</p></div>
+ <div><span>03</span><h3>Pilot</h3><p>Go live on the wedding-season journeys and big-cart checkout rules, reviewed together every week.</p></div>
+</div></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>fastrr by Shiprocket · Prepared for KALKI Fashion · December 2026</p>
+<p>Ishita, Rhea and Simran are composite shoppers. UI mockups, timings, addresses, risk-check values and tag values are illustrative, and prices are left blank. Store, video-call and collection names are from KALKI’s public pages; consultant hand-offs and history sharing assume the shopper’s consent. Performance figures come from fastrr’s live brand base and vary by business and setup. Commercials are shared separately.</p>
+</div></footer>
+
+<script>
+function show(k){document.querySelectorAll('.persona').forEach(e=>e.classList.toggle('on',e.id==='p-'+k));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===k));if(history.replaceState)history.replaceState(null,'','#'+k)}
+(function(){var h=location.hash.slice(1);if(['ishita','rhea','simran'].indexOf(h)>-1){show(h);setTimeout(function(){document.getElementById('shoppers').scrollIntoView()},50)}})();
+</script>
+</body>
+</html>
